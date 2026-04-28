@@ -1,0 +1,414 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DDE44B8753CB1E7AAA98A6E /* SpeechRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273BD68ACACD9322245069D8 /* SpeechRecognizer.swift */; };
+		28F9AA5763B3AC67233BEBF8 /* AudioCaptureManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D76E052133B6F62889CAEF6 /* AudioCaptureManager.swift */; };
+		29B5D08F5C188DA2E77D9E04 /* TranslationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57274C6C80C03175ED144666 /* TranslationManager.swift */; };
+		2F910AB4BFCC240C876F6C7D /* SpeechRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273BD68ACACD9322245069D8 /* SpeechRecognizer.swift */; };
+		4039E9840A8142CCF3C7035E /* SubtitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFBE4FF4F290F93F30A21580 /* SubtitleView.swift */; };
+		6B584287CAF9F29973E9F7FB /* AudioCaptureManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D76E052133B6F62889CAEF6 /* AudioCaptureManager.swift */; };
+		83B1F51B7D9C29E899CB8D95 /* SubtitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFBE4FF4F290F93F30A21580 /* SubtitleView.swift */; };
+		A473FB88484406A0C4429566 /* SubtitleTranslatorApp_macOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78CE8DA92BF06C740BDE9BE8 /* SubtitleTranslatorApp_macOS.swift */; };
+		BBABC877C8B90BB062BB4476 /* TranslationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57274C6C80C03175ED144666 /* TranslationManager.swift */; };
+		D2FF3D729C3DC1AB7323ACF8 /* SubtitleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 629CBE5EDE66A21A91ACE3B2 /* SubtitleViewModel.swift */; };
+		E8DABF51EE5F918C88E0F2A7 /* SubtitleTranslatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FF20BA29622FDE7BC66C69 /* SubtitleTranslatorApp.swift */; };
+		EBADD2D6FCA5D3CD56348973 /* SubtitleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 629CBE5EDE66A21A91ACE3B2 /* SubtitleViewModel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0AE054713FA965B6447748EC /* SubtitleTranslator-macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SubtitleTranslator-macOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		273BD68ACACD9322245069D8 /* SpeechRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizer.swift; sourceTree = "<group>"; };
+		39FF20BA29622FDE7BC66C69 /* SubtitleTranslatorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleTranslatorApp.swift; sourceTree = "<group>"; };
+		4D76E052133B6F62889CAEF6 /* AudioCaptureManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCaptureManager.swift; sourceTree = "<group>"; };
+		57274C6C80C03175ED144666 /* TranslationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationManager.swift; sourceTree = "<group>"; };
+		629CBE5EDE66A21A91ACE3B2 /* SubtitleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleViewModel.swift; sourceTree = "<group>"; };
+		78CE8DA92BF06C740BDE9BE8 /* SubtitleTranslatorApp_macOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleTranslatorApp_macOS.swift; sourceTree = "<group>"; };
+		BFBE4FF4F290F93F30A21580 /* SubtitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleView.swift; sourceTree = "<group>"; };
+		F8F815F7EDC264B6FCA27A12 /* SubtitleTranslator-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "SubtitleTranslator-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2B8DD02DCCB831866DA80A41 = {
+			isa = PBXGroup;
+			children = (
+				B18ADF7E76D9756E90B750F6 /* iOS */,
+				55C25394A290DE352E2D6CB6 /* macOS */,
+				741CF99643761063CCF1747D /* Shared */,
+				5C833A8D575CDBFDC073C222 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		55C25394A290DE352E2D6CB6 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				78CE8DA92BF06C740BDE9BE8 /* SubtitleTranslatorApp_macOS.swift */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		5C833A8D575CDBFDC073C222 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F8F815F7EDC264B6FCA27A12 /* SubtitleTranslator-iOS.app */,
+				0AE054713FA965B6447748EC /* SubtitleTranslator-macOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		741CF99643761063CCF1747D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				4D76E052133B6F62889CAEF6 /* AudioCaptureManager.swift */,
+				273BD68ACACD9322245069D8 /* SpeechRecognizer.swift */,
+				BFBE4FF4F290F93F30A21580 /* SubtitleView.swift */,
+				629CBE5EDE66A21A91ACE3B2 /* SubtitleViewModel.swift */,
+				57274C6C80C03175ED144666 /* TranslationManager.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B18ADF7E76D9756E90B750F6 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				39FF20BA29622FDE7BC66C69 /* SubtitleTranslatorApp.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		754B28C2011D737F2E4134E1 /* SubtitleTranslator-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8C7C3C8F2C94DD5841CB3201 /* Build configuration list for PBXNativeTarget "SubtitleTranslator-macOS" */;
+			buildPhases = (
+				4E89A8E1940D6CCD334A846C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "SubtitleTranslator-macOS";
+			packageProductDependencies = (
+			);
+			productName = "SubtitleTranslator-macOS";
+			productReference = 0AE054713FA965B6447748EC /* SubtitleTranslator-macOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DD78683847D8EE97ADB06F15 /* SubtitleTranslator-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0BDF7F6F57D506D6518343D8 /* Build configuration list for PBXNativeTarget "SubtitleTranslator-iOS" */;
+			buildPhases = (
+				746ED4C2FFDB03EBB47BEDE9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "SubtitleTranslator-iOS";
+			packageProductDependencies = (
+			);
+			productName = "SubtitleTranslator-iOS";
+			productReference = F8F815F7EDC264B6FCA27A12 /* SubtitleTranslator-iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5547AD7854C0498B416BF34C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = B6D2CAAA0E811F505FD0499C /* Build configuration list for PBXProject "SubtitleTranslator" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2B8DD02DCCB831866DA80A41;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5C833A8D575CDBFDC073C222 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DD78683847D8EE97ADB06F15 /* SubtitleTranslator-iOS */,
+				754B28C2011D737F2E4134E1 /* SubtitleTranslator-macOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4E89A8E1940D6CCD334A846C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				28F9AA5763B3AC67233BEBF8 /* AudioCaptureManager.swift in Sources */,
+				2F910AB4BFCC240C876F6C7D /* SpeechRecognizer.swift in Sources */,
+				A473FB88484406A0C4429566 /* SubtitleTranslatorApp_macOS.swift in Sources */,
+				83B1F51B7D9C29E899CB8D95 /* SubtitleView.swift in Sources */,
+				D2FF3D729C3DC1AB7323ACF8 /* SubtitleViewModel.swift in Sources */,
+				BBABC877C8B90BB062BB4476 /* TranslationManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		746ED4C2FFDB03EBB47BEDE9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6B584287CAF9F29973E9F7FB /* AudioCaptureManager.swift in Sources */,
+				0DDE44B8753CB1E7AAA98A6E /* SpeechRecognizer.swift in Sources */,
+				E8DABF51EE5F918C88E0F2A7 /* SubtitleTranslatorApp.swift in Sources */,
+				4039E9840A8142CCF3C7035E /* SubtitleView.swift in Sources */,
+				EBADD2D6FCA5D3CD56348973 /* SubtitleViewModel.swift in Sources */,
+				29B5D08F5C188DA2E77D9E04 /* TranslationManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		402DA7A60C928B9A7A6B9164 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = macOS/SubtitleTranslator.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.subtitletranslator.macos;
+				PRODUCT_NAME = SubtitleTranslator;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5;
+			};
+			name = Release;
+		};
+		50BEB5EEB0EF7CAB440ABF62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = macOS/SubtitleTranslator.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.subtitletranslator.macos;
+				PRODUCT_NAME = SubtitleTranslator;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5;
+			};
+			name = Debug;
+		};
+		875EF5B9FEFDA359A07830CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D7507CAA7C325F028801D07F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.subtitletranslator.ios;
+				PRODUCT_NAME = SubtitleTranslator;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		EC3AA4953BFEB02AB7CDEFBB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		EDCEC27AE01A97D672600F53 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.subtitletranslator.ios;
+				PRODUCT_NAME = SubtitleTranslator;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0BDF7F6F57D506D6518343D8 /* Build configuration list for PBXNativeTarget "SubtitleTranslator-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EDCEC27AE01A97D672600F53 /* Debug */,
+				D7507CAA7C325F028801D07F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8C7C3C8F2C94DD5841CB3201 /* Build configuration list for PBXNativeTarget "SubtitleTranslator-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				50BEB5EEB0EF7CAB440ABF62 /* Debug */,
+				402DA7A60C928B9A7A6B9164 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B6D2CAAA0E811F505FD0499C /* Build configuration list for PBXProject "SubtitleTranslator" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC3AA4953BFEB02AB7CDEFBB /* Debug */,
+				875EF5B9FEFDA359A07830CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5547AD7854C0498B416BF34C /* Project object */;
+}
