@@ -32,8 +32,9 @@ enum CinemaTheme {
     static let currentEnglish = Color.white.opacity(0.55)
     static let fadedChinese = Color.white.opacity(0.2)
     static let fadedEnglish = Color.white.opacity(0.1)
-    static let accent = Color(hex: "fb6376")
+    static let accent = Color.white.opacity(0.6)
     static let dimText = Color.white.opacity(0.3)
+    static let barIcon = Color.white.opacity(0.5)
 }
 
 extension Color {
@@ -197,7 +198,7 @@ struct LyricsSubtitleView: View {
     }
 
     private var currentGlow: Color {
-        theme == .cinema ? .white.opacity(0.15) : MacaronTheme.accent.opacity(0.2)
+        theme == .cinema ? .white.opacity(0.1) : MacaronTheme.accent.opacity(0.2)
     }
 }
 
@@ -247,15 +248,15 @@ struct ThemeToggle: View {
                 theme = theme == .macaron ? .cinema : .macaron
             }
         }) {
-            Image(systemName: theme == .macaron ? "moon.fill" : "sun.max.fill")
+            Image(systemName: theme == .macaron ? "moon.fill" : "sparkles")
                 .font(.system(size: 16))
-                .foregroundStyle(theme == .macaron ? MacaronTheme.purple : .yellow)
+                .foregroundStyle(theme == .macaron ? MacaronTheme.purple : Color.white.opacity(0.5))
                 .frame(width: 32, height: 32)
                 .background(
                     Circle()
                         .fill(theme == .macaron
                               ? MacaronTheme.peach.opacity(0.6)
-                              : Color.white.opacity(0.1))
+                              : Color.white.opacity(0.08))
                 )
                 .contentTransition(.symbolEffect(.replace))
         }
@@ -300,21 +301,21 @@ struct ControlBar: View {
 
     private var buttonForeground: Color {
         if theme == .cinema {
-            return isListening ? CinemaTheme.accent : .white
+            return isListening ? .white.opacity(0.7) : .white
         }
         return isListening ? MacaronTheme.accent : .white
     }
 
     private var buttonBackground: Color {
         if theme == .cinema {
-            return isListening ? Color.white.opacity(0.1) : CinemaTheme.accent
+            return isListening ? Color.white.opacity(0.1) : Color.white.opacity(0.15)
         }
         return isListening ? MacaronTheme.peach : MacaronTheme.accent
     }
 
     private var buttonShadow: Color {
         if theme == .cinema {
-            return CinemaTheme.accent.opacity(isListening ? 0 : 0.4)
+            return .clear
         }
         return (isListening ? MacaronTheme.peach : MacaronTheme.accent).opacity(0.4)
     }

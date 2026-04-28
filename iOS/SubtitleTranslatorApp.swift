@@ -88,15 +88,15 @@ struct iOSContentView: View {
         HStack(spacing: 10) {
             Image(systemName: "captions.bubble.fill")
                 .font(.system(size: 20))
-                .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent)
+                .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.barIcon : MacaronTheme.accent)
             Text("实时字幕")
                 .font(.system(size: 20, weight: .bold, design: .rounded))
-                .foregroundStyle(viewModel.theme == .cinema ? .white : MacaronTheme.primaryText)
+                .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.8) : MacaronTheme.primaryText)
             Spacer()
             if viewModel.isListening {
                 WaveformIndicator(
                     isAnimating: true,
-                    color: viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent
+                    color: viewModel.theme == .cinema ? .white.opacity(0.4) : MacaronTheme.accent
                 )
                 Button(action: {
                     viewModel.stopListening()
@@ -104,7 +104,7 @@ struct iOSContentView: View {
                 }) {
                     Image(systemName: "stop.circle.fill")
                         .font(.system(size: 24))
-                        .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent)
+                        .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.5) : MacaronTheme.accent)
                 }
                 .buttonStyle(.plain)
             }
@@ -120,10 +120,10 @@ struct iOSContentView: View {
         if let error = viewModel.errorMessage {
             HStack(spacing: 8) {
                 Image(systemName: "exclamationmark.triangle")
-                    .foregroundStyle(viewModel.theme == .cinema ? .yellow : MacaronTheme.accent)
+                    .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.5) : MacaronTheme.accent)
                 Text(error)
                     .font(.system(size: 14, design: .rounded))
-                    .foregroundStyle(viewModel.theme == .cinema ? .white : MacaronTheme.primaryText)
+                    .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.7) : MacaronTheme.primaryText)
             }
             .padding(14)
             .background(RoundedRectangle(cornerRadius: 12)

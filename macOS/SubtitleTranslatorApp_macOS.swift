@@ -82,20 +82,20 @@ struct macOSContentView: View {
         HStack(spacing: 10) {
             Image(systemName: "captions.bubble.fill")
                 .font(.system(size: 18))
-                .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent)
+                .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.barIcon : MacaronTheme.accent)
             Text("实时字幕翻译")
                 .font(.system(size: 18, weight: .bold, design: .rounded))
-                .foregroundStyle(viewModel.theme == .cinema ? .white : MacaronTheme.primaryText)
+                .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.8) : MacaronTheme.primaryText)
             Spacer()
             if viewModel.isListening {
                 WaveformIndicator(
                     isAnimating: true,
-                    color: viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent
+                    color: viewModel.theme == .cinema ? .white.opacity(0.4) : MacaronTheme.accent
                 )
                 Button(action: { viewModel.stopListening() }) {
                     Image(systemName: "stop.circle.fill")
                         .font(.system(size: 22))
-                        .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent)
+                        .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.5) : MacaronTheme.accent)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("停止听写")
@@ -112,10 +112,10 @@ struct macOSContentView: View {
         if let error = viewModel.errorMessage {
             HStack(spacing: 8) {
                 Image(systemName: "exclamationmark.triangle")
-                    .foregroundStyle(viewModel.theme == .cinema ? .yellow : MacaronTheme.accent)
+                    .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.5) : MacaronTheme.accent)
                 Text(error)
                     .font(.system(size: 13, design: .rounded))
-                    .foregroundStyle(viewModel.theme == .cinema ? .white : MacaronTheme.primaryText)
+                    .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.7) : MacaronTheme.primaryText)
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
