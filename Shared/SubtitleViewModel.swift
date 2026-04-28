@@ -2,9 +2,9 @@ import AVFoundation
 import Combine
 import Foundation
 import Speech
+import SwiftUI
 import Translation
 
-/// Drives the subtitle UI by wiring audio capture -> speech recognition -> translation.
 @available(iOS 18.0, macOS 15.0, *)
 @MainActor
 final class SubtitleViewModel: ObservableObject {
@@ -13,6 +13,10 @@ final class SubtitleViewModel: ObservableObject {
     @Published var isListening: Bool = false
     @Published var errorMessage: String?
     @Published var permissionGranted: Bool = false
+    @Published var theme: AppTheme = .cinema
+
+    /// History of completed subtitle lines (for cinema lyrics mode).
+    @Published var subtitleHistory: [SubtitleLine] = []
 
     let translationManager = TranslationManager()
 
@@ -22,6 +26,11 @@ final class SubtitleViewModel: ObservableObject {
     private var translationTask: Task<Void, Never>?
     private var lastTranslatedText: String = ""
     private var debounceWorkItem: DispatchWorkItem?
+
+    private var lastFinalChinese: String = ""
+    private var lastFinalEnglish: String = ""
+
+    private let maxHistoryLines = 30
 
     func requestPermissions() async {
         let speechStatus = await SpeechRecognizer.requestAuthorization()
@@ -51,6 +60,8 @@ final class SubtitleViewModel: ObservableObject {
         englishText = ""
         chineseText = ""
         lastTranslatedText = ""
+        lastFinalChinese = ""
+        lastFinalEnglish = ""
 
         speechRecognizer.onResult = { [weak self] text, isFinal in
             Task { @MainActor in
@@ -86,11 +97,32 @@ final class SubtitleViewModel: ObservableObject {
         isListening = false
     }
 
+    func clearHistory() {
+        subtitleHistory.removeAll()
+    }
+
+    private func archiveCurrentLine() {
+        let cn = lastFinalChinese.isEmpty ? chineseText : lastFinalChinese
+        let en = lastFinalEnglish.isEmpty ? englishText : lastFinalEnglish
+        guard !cn.isEmpty || !en.isEmpty else { return }
+
+        let line = SubtitleLine(chinese: cn, english: en, timestamp: Date())
+        withAnimation(.easeOut(duration: 0.3)) {
+            subtitleHistory.append(line)
+            if subtitleHistory.count > maxHistoryLines {
+                subtitleHistory.removeFirst()
+            }
+        }
+    }
+
     private func restartRecognition() {
+        archiveCurrentLine()
         speechRecognizer.stopStreaming()
         englishText = ""
         chineseText = ""
         lastTranslatedText = ""
+        lastFinalChinese = ""
+        lastFinalEnglish = ""
         speechRecognizer.startStreaming()
     }
 
@@ -99,6 +131,7 @@ final class SubtitleViewModel: ObservableObject {
         scheduleTranslation(for: text)
 
         if isFinal {
+            lastFinalEnglish = text
             restartRecognition()
         }
     }
@@ -135,6 +168,7 @@ final class SubtitleViewModel: ObservableObject {
                 let translated = try await translationManager.translate(trimmed)
                 if !Task.isCancelled {
                     chineseText = translated
+                    lastFinalChinese = translated
                 }
             } catch is TranslationManager.TranslationError {
                 if !Task.isCancelled {

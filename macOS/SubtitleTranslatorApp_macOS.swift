@@ -9,11 +9,10 @@ struct SubtitleTranslatorApp: App {
     var body: some Scene {
         Window("实时字幕翻译", id: "main") {
             macOSContentView(viewModel: viewModel)
-                .frame(minWidth: 600, minHeight: 200)
-                .preferredColorScheme(.dark)
+                .frame(minWidth: 600, minHeight: 340)
         }
         .windowStyle(.hiddenTitleBar)
-        .defaultSize(width: 700, height: 250)
+        .defaultSize(width: 720, height: 440)
 
         MenuBarExtra("字幕翻译", systemImage: "captions.bubble.fill") {
             MenuBarView(viewModel: viewModel)
@@ -27,41 +26,41 @@ struct macOSContentView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            backgroundColor.ignoresSafeArea()
 
-            VStack(spacing: 12) {
-                if let error = viewModel.errorMessage {
-                    Text(error)
-                        .foregroundStyle(.red)
-                        .font(.system(size: 14))
-                }
+            VStack(spacing: 0) {
+                topBar
+                errorBanner.padding(.horizontal, 20)
 
                 if viewModel.isListening {
-                    SubtitleView(
-                        chineseText: viewModel.chineseText,
-                        englishText: viewModel.englishText,
-                        fontSize: 30
-                    )
-                } else if viewModel.permissionGranted {
-                    VStack(spacing: 12) {
-                        Image(systemName: "captions.bubble")
-                            .font(.system(size: 48))
-                            .foregroundStyle(.white.opacity(0.3))
-                        Text("点击开始，或使用菜单栏图标控制")
-                            .foregroundStyle(.white.opacity(0.5))
+                    if viewModel.chineseText.isEmpty && viewModel.englishText.isEmpty {
+                        Spacer()
+                        SubtitleSkeleton(theme: viewModel.theme)
+                            .padding(.horizontal, 20)
+                        Spacer()
+                    } else {
+                        LyricsSubtitleView(
+                            lines: viewModel.subtitleHistory,
+                            currentChinese: viewModel.chineseText,
+                            currentEnglish: viewModel.englishText,
+                            theme: viewModel.theme,
+                            fontSize: 28
+                        )
                     }
+                } else if viewModel.permissionGranted {
+                    Spacer()
+                    idlePlaceholder
+                    Spacer()
                 }
 
-                ControlBar(isListening: viewModel.isListening) {
-                    if viewModel.isListening {
-                        viewModel.stopListening()
-                    } else {
+                if !viewModel.isListening {
+                    ControlBar(isListening: viewModel.isListening, theme: viewModel.theme) {
                         viewModel.startListening()
                     }
+                    .padding(.bottom, 20)
                 }
-                .padding(.top, 8)
             }
-            .padding(20)
+            .animation(.easeInOut(duration: 0.25), value: viewModel.isListening)
         }
         .translationTask(viewModel.translationManager.configuration) { session in
             viewModel.translationManager.setSession(session)
@@ -72,8 +71,77 @@ struct macOSContentView: View {
         .onDisappear {
             viewModel.stopListening()
         }
+        .animation(.easeInOut(duration: 0.35), value: viewModel.theme)
+    }
+
+    private var backgroundColor: Color {
+        viewModel.theme == .cinema ? CinemaTheme.background : MacaronTheme.background
+    }
+
+    private var topBar: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "captions.bubble.fill")
+                .font(.system(size: 18))
+                .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent)
+            Text("实时字幕翻译")
+                .font(.system(size: 18, weight: .bold, design: .rounded))
+                .foregroundStyle(viewModel.theme == .cinema ? .white : MacaronTheme.primaryText)
+            Spacer()
+            if viewModel.isListening {
+                WaveformIndicator(
+                    isAnimating: true,
+                    color: viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent
+                )
+                Button(action: { viewModel.stopListening() }) {
+                    Image(systemName: "stop.circle.fill")
+                        .font(.system(size: 22))
+                        .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("停止听写")
+            }
+            ThemeToggle(theme: $viewModel.theme)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 16)
+        .padding(.bottom, 8)
+    }
+
+    @ViewBuilder
+    private var errorBanner: some View {
+        if let error = viewModel.errorMessage {
+            HStack(spacing: 8) {
+                Image(systemName: "exclamationmark.triangle")
+                    .foregroundStyle(viewModel.theme == .cinema ? .yellow : MacaronTheme.accent)
+                Text(error)
+                    .font(.system(size: 13, design: .rounded))
+                    .foregroundStyle(viewModel.theme == .cinema ? .white : MacaronTheme.primaryText)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(viewModel.theme == .cinema
+                          ? Color.white.opacity(0.08)
+                          : MacaronTheme.peach.opacity(0.5))
+            )
+            .transition(.opacity.combined(with: .move(edge: .top)))
+        }
+    }
+
+    private var idlePlaceholder: some View {
+        VStack(spacing: 14) {
+            Image(systemName: viewModel.theme == .cinema ? "film" : "waveform.circle")
+                .font(.system(size: 48))
+                .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.dimText : MacaronTheme.softPink)
+            Text(viewModel.theme == .cinema ? "电影院模式 · 点击开始" : "点击开始，或使用菜单栏图标控制")
+                .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.dimText : MacaronTheme.mutedText)
+                .font(.system(size: 15, design: .rounded))
+        }
     }
 }
+
+// MARK: - Menu Bar
 
 @available(macOS 15.0, *)
 struct MenuBarView: View {
@@ -82,23 +150,24 @@ struct MenuBarView: View {
     var body: some View {
         Group {
             if viewModel.isListening {
-                Text("正在听写...")
-                    .font(.headline)
+                Text("正在听写...").font(.headline)
                 if !viewModel.chineseText.isEmpty {
                     Divider()
-                    Text(viewModel.chineseText)
-                        .lineLimit(3)
+                    Text(viewModel.chineseText).lineLimit(3)
                     Text(viewModel.englishText)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
+                        .font(.caption).foregroundStyle(.secondary).lineLimit(2)
                 }
                 Divider()
                 Button("停止") { viewModel.stopListening() }
             } else {
                 Button("开始听写") { viewModel.startListening() }
             }
-
+            Divider()
+            Picker("主题", selection: $viewModel.theme) {
+                ForEach(AppTheme.allCases, id: \.self) { t in
+                    Text(t.rawValue).tag(t)
+                }
+            }
             Divider()
             Button("退出") {
                 viewModel.stopListening()

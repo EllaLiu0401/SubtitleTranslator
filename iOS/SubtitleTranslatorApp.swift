@@ -7,7 +7,6 @@ struct SubtitleTranslatorApp: App {
     var body: some Scene {
         WindowGroup {
             iOSContentView()
-                .preferredColorScheme(.dark)
         }
     }
 }
@@ -19,53 +18,53 @@ struct iOSContentView: View {
     var body: some View {
         GeometryReader { geo in
             ZStack {
-                Color.black.ignoresSafeArea()
+                backgroundColor.ignoresSafeArea()
 
-                VStack {
-                    Spacer()
-
-                    if let error = viewModel.errorMessage {
-                        Text(error)
-                            .foregroundStyle(.red)
-                            .font(.system(size: 16))
-                            .padding()
-                            .multilineTextAlignment(.center)
-                    }
+                VStack(spacing: 0) {
+                    topBar
+                    errorView.padding(.horizontal, 16)
 
                     if viewModel.isListening {
-                        SubtitleView(
-                            chineseText: viewModel.chineseText,
-                            englishText: viewModel.englishText,
-                            fontSize: subtitleFontSize(for: geo.size)
-                        )
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 20)
+                        if viewModel.chineseText.isEmpty && viewModel.englishText.isEmpty {
+                            Spacer()
+                            SubtitleSkeleton(theme: viewModel.theme)
+                                .padding(.horizontal, 16)
+                            Spacer()
+                        } else {
+                            LyricsSubtitleView(
+                                lines: viewModel.subtitleHistory,
+                                currentChinese: viewModel.chineseText,
+                                currentEnglish: viewModel.englishText,
+                                theme: viewModel.theme,
+                                fontSize: subtitleFontSize(for: geo.size)
+                            )
+                        }
                     }
 
                     if !viewModel.isListening && viewModel.permissionGranted {
+                        Spacer()
                         VStack(spacing: 16) {
-                            Image(systemName: "captions.bubble")
-                                .font(.system(size: 64))
-                                .foregroundStyle(.white.opacity(0.3))
+                            Image(systemName: viewModel.theme == .cinema ? "film" : "waveform.circle")
+                                .font(.system(size: 72))
+                                .foregroundStyle(viewModel.theme == .cinema
+                                                 ? CinemaTheme.dimText : MacaronTheme.softPink)
                             Text("点击下方按钮开始实时字幕")
-                                .foregroundStyle(.white.opacity(0.5))
-                                .font(.system(size: 18))
+                                .foregroundStyle(viewModel.theme == .cinema
+                                                 ? CinemaTheme.dimText : MacaronTheme.mutedText)
+                                .font(.system(size: 17, design: .rounded))
                         }
+                        Spacer()
                     }
 
-                    Spacer()
-
-                    ControlBar(isListening: viewModel.isListening) {
-                        if viewModel.isListening {
-                            viewModel.stopListening()
-                            enableScreenSleep()
-                        } else {
+                    if !viewModel.isListening {
+                        ControlBar(isListening: false, theme: viewModel.theme) {
                             viewModel.startListening()
                             disableScreenSleep()
                         }
+                        .padding(.bottom, 40)
                     }
-                    .padding(.bottom, 40)
                 }
+                .animation(.easeInOut(duration: 0.25), value: viewModel.isListening)
             }
         }
         .translationTask(viewModel.translationManager.configuration) { session in
@@ -78,11 +77,64 @@ struct iOSContentView: View {
             viewModel.stopListening()
             enableScreenSleep()
         }
-        .statusBarHidden(viewModel.isListening)
+        .animation(.easeInOut(duration: 0.35), value: viewModel.theme)
+    }
+
+    private var backgroundColor: Color {
+        viewModel.theme == .cinema ? CinemaTheme.background : MacaronTheme.background
+    }
+
+    private var topBar: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "captions.bubble.fill")
+                .font(.system(size: 20))
+                .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent)
+            Text("实时字幕")
+                .font(.system(size: 20, weight: .bold, design: .rounded))
+                .foregroundStyle(viewModel.theme == .cinema ? .white : MacaronTheme.primaryText)
+            Spacer()
+            if viewModel.isListening {
+                WaveformIndicator(
+                    isAnimating: true,
+                    color: viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent
+                )
+                Button(action: {
+                    viewModel.stopListening()
+                    enableScreenSleep()
+                }) {
+                    Image(systemName: "stop.circle.fill")
+                        .font(.system(size: 24))
+                        .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.accent : MacaronTheme.accent)
+                }
+                .buttonStyle(.plain)
+            }
+            ThemeToggle(theme: $viewModel.theme)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 16)
+        .padding(.bottom, 8)
+    }
+
+    @ViewBuilder
+    private var errorView: some View {
+        if let error = viewModel.errorMessage {
+            HStack(spacing: 8) {
+                Image(systemName: "exclamationmark.triangle")
+                    .foregroundStyle(viewModel.theme == .cinema ? .yellow : MacaronTheme.accent)
+                Text(error)
+                    .font(.system(size: 14, design: .rounded))
+                    .foregroundStyle(viewModel.theme == .cinema ? .white : MacaronTheme.primaryText)
+            }
+            .padding(14)
+            .background(RoundedRectangle(cornerRadius: 12)
+                .fill(viewModel.theme == .cinema
+                      ? Color.white.opacity(0.08)
+                      : MacaronTheme.peach.opacity(0.5)))
+        }
     }
 
     private func subtitleFontSize(for size: CGSize) -> CGFloat {
-        size.width > size.height ? 32 : 26
+        size.width > size.height ? 30 : 24
     }
 
     private func disableScreenSleep() {
