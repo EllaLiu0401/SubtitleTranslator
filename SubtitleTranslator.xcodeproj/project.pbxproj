@@ -22,7 +22,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0AE054713FA965B6447748EC /* SubtitleTranslator-macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SubtitleTranslator-macOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0AE054713FA965B6447748EC /* SubtitleTranslator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SubtitleTranslator.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		273BD68ACACD9322245069D8 /* SpeechRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizer.swift; sourceTree = "<group>"; };
 		39FF20BA29622FDE7BC66C69 /* SubtitleTranslatorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleTranslatorApp.swift; sourceTree = "<group>"; };
 		4D76E052133B6F62889CAEF6 /* AudioCaptureManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCaptureManager.swift; sourceTree = "<group>"; };
@@ -30,7 +30,7 @@
 		629CBE5EDE66A21A91ACE3B2 /* SubtitleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleViewModel.swift; sourceTree = "<group>"; };
 		78CE8DA92BF06C740BDE9BE8 /* SubtitleTranslatorApp_macOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleTranslatorApp_macOS.swift; sourceTree = "<group>"; };
 		BFBE4FF4F290F93F30A21580 /* SubtitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleView.swift; sourceTree = "<group>"; };
-		F8F815F7EDC264B6FCA27A12 /* SubtitleTranslator-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "SubtitleTranslator-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F8F815F7EDC264B6FCA27A12 /* SubtitleTranslator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SubtitleTranslator.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -55,8 +55,8 @@
 		5C833A8D575CDBFDC073C222 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F8F815F7EDC264B6FCA27A12 /* SubtitleTranslator-iOS.app */,
-				0AE054713FA965B6447748EC /* SubtitleTranslator-macOS.app */,
+				F8F815F7EDC264B6FCA27A12 /* SubtitleTranslator.app */,
+				0AE054713FA965B6447748EC /* SubtitleTranslator.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -98,7 +98,7 @@
 			packageProductDependencies = (
 			);
 			productName = "SubtitleTranslator-macOS";
-			productReference = 0AE054713FA965B6447748EC /* SubtitleTranslator-macOS.app */;
+			productReference = 0AE054713FA965B6447748EC /* SubtitleTranslator.app */;
 			productType = "com.apple.product-type.application";
 		};
 		DD78683847D8EE97ADB06F15 /* SubtitleTranslator-iOS */ = {
@@ -115,7 +115,7 @@
 			packageProductDependencies = (
 			);
 			productName = "SubtitleTranslator-iOS";
-			productReference = F8F815F7EDC264B6FCA27A12 /* SubtitleTranslator-iOS.app */;
+			productReference = F8F815F7EDC264B6FCA27A12 /* SubtitleTranslator.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -126,8 +126,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
-				TargetAttributes = {
-				};
 			};
 			buildConfigurationList = B6D2CAAA0E811F505FD0499C /* Build configuration list for PBXProject "SubtitleTranslator" */;
 			developmentRegion = en;
@@ -195,7 +193,10 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.subtitletranslator.macos;
 				PRODUCT_NAME = SubtitleTranslator;
 				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -215,7 +216,10 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.subtitletranslator.macos;
 				PRODUCT_NAME = SubtitleTranslator;
 				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -281,6 +285,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 95Z96779A7;
 				INFOPLIST_FILE = iOS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -364,6 +369,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 95Z96779A7;
 				INFOPLIST_FILE = iOS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
