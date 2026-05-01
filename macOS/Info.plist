@@ -16,6 +16,8 @@
     <string>需要麦克风权限来捕获语音并生成实时字幕。</string>
     <key>NSSpeechRecognitionUsageDescription</key>
     <string>需要语音识别权限来将语音转换为文字字幕。</string>
+    <key>ATSApplicationFontsPath</key>
+    <string>.</string>
     <key>LSUIElement</key>
     <false/>
 </dict>

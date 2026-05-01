@@ -24,17 +24,21 @@ enum MacaronTheme {
 }
 
 // MARK: - Cinema Dark Theme Colors
+// Warm amber/gold palette — reduces perceived brightness vs pure white,
+// preserves dark-adaptation in theater environments (same principle as
+// astronomy apps / car night dashboards). OLED pure-black background
+// means pixels are physically off → zero light bleed.
 
 @available(iOS 18.0, macOS 15.0, *)
 enum CinemaTheme {
-    static let background = Color(hex: "0a0a0a")
-    static let currentChinese = Color.white
-    static let currentEnglish = Color.white.opacity(0.55)
-    static let fadedChinese = Color.white.opacity(0.2)
-    static let fadedEnglish = Color.white.opacity(0.1)
-    static let accent = Color.white.opacity(0.6)
-    static let dimText = Color.white.opacity(0.3)
-    static let barIcon = Color.white.opacity(0.5)
+    static let background = Color(hex: "000000")
+    static let currentChinese = Color(hex: "E8C87A")
+    static let currentEnglish = Color(hex: "C9A96E").opacity(0.65)
+    static let fadedChinese = Color(hex: "8B7355").opacity(0.35)
+    static let fadedEnglish = Color(hex: "8B7355").opacity(0.2)
+    static let accent = Color(hex: "CA8A04").opacity(0.6)
+    static let dimText = Color(hex: "8B7355").opacity(0.3)
+    static let barIcon = Color(hex: "CA8A04").opacity(0.4)
 }
 
 extension Color {
@@ -47,6 +51,38 @@ extension Color {
             green: Double((rgb >> 8) & 0xFF) / 255,
             blue: Double(rgb & 0xFF) / 255
         )
+    }
+}
+
+// MARK: - Subtitle Fonts
+// English: Cormorant — cinematic serif with editorial elegance.
+// Chinese: LXGW WenKai (霞鹜文楷) — calligraphic, artistic, highly readable.
+// Falls back to system serif if custom fonts aren't bundled.
+
+@available(iOS 18.0, macOS 15.0, *)
+enum SubtitleFont {
+    static func chinese(size: CGFloat, weight: FontWeight = .regular) -> Font {
+        switch weight {
+        case .bold, .medium:
+            return .custom("LXGWWenKai-Medium", size: size)
+        default:
+            return .custom("LXGWWenKai-Regular", size: size)
+        }
+    }
+
+    static func english(size: CGFloat, weight: FontWeight = .regular) -> Font {
+        switch weight {
+        case .bold:
+            return .custom("Cormorant-Bold", size: size)
+        case .medium:
+            return .custom("Cormorant-Medium", size: size)
+        default:
+            return .custom("Cormorant-Regular", size: size)
+        }
+    }
+
+    enum FontWeight {
+        case regular, medium, bold
     }
 }
 
@@ -112,21 +148,24 @@ struct LyricsSubtitleView: View {
     let currentEnglish: String
     let theme: AppTheme
     var fontSize: CGFloat = 30
+    var cinemaBrightness: Double = 1.0
+
+    private var isLandscape: Bool { fontSize > 30 }
 
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: 20) {
+                VStack(spacing: fontSize * 0.6) {
                     Spacer(minLength: 80)
 
                     ForEach(lines) { line in
                         VStack(spacing: 4) {
                             Text(line.english)
-                                .font(.system(size: fontSize * 0.4, weight: .regular, design: .rounded))
+                                .font(SubtitleFont.english(size: fontSize * 0.35))
                                 .foregroundStyle(fadedEnglishColor)
                                 .multilineTextAlignment(.center)
                             Text(line.chinese)
-                                .font(.system(size: fontSize * 0.65, weight: .medium, design: .rounded))
+                                .font(SubtitleFont.chinese(size: fontSize * 0.55, weight: .regular))
                                 .foregroundStyle(fadedChineseColor)
                                 .multilineTextAlignment(.center)
                         }
@@ -137,13 +176,13 @@ struct LyricsSubtitleView: View {
                     VStack(spacing: 8) {
                         if !currentEnglish.isEmpty {
                             Text(currentEnglish)
-                                .font(.system(size: fontSize * 0.55, weight: .regular, design: .rounded))
+                                .font(SubtitleFont.english(size: fontSize * 0.5, weight: .medium))
                                 .foregroundStyle(currentEnglishColor)
                                 .multilineTextAlignment(.center)
                         }
                         if !currentChinese.isEmpty {
                             Text(currentChinese)
-                                .font(.system(size: fontSize, weight: .bold, design: .rounded))
+                                .font(SubtitleFont.chinese(size: fontSize, weight: .bold))
                                 .foregroundStyle(currentChineseColor)
                                 .multilineTextAlignment(.center)
                                 .shadow(color: currentGlow, radius: 8, x: 0, y: 0)
@@ -154,8 +193,9 @@ struct LyricsSubtitleView: View {
 
                     Spacer(minLength: 80)
                 }
+                .frame(maxWidth: isLandscape ? 600 : .infinity)
                 .frame(maxWidth: .infinity)
-                .padding(.horizontal, 24)
+                .padding(.horizontal, isLandscape ? 32 : 24)
             }
             .onChange(of: currentChinese) { _, _ in
                 withAnimation(.easeOut(duration: 0.4)) {
@@ -181,24 +221,26 @@ struct LyricsSubtitleView: View {
 
     // MARK: - Theme-dependent colors
 
+    private var dim: Double { theme == .cinema ? cinemaBrightness : 1.0 }
+
     private var currentChineseColor: Color {
-        theme == .cinema ? CinemaTheme.currentChinese : MacaronTheme.primaryText
+        theme == .cinema ? CinemaTheme.currentChinese.opacity(dim) : MacaronTheme.primaryText
     }
 
     private var currentEnglishColor: Color {
-        theme == .cinema ? CinemaTheme.currentEnglish : MacaronTheme.lightText
+        theme == .cinema ? CinemaTheme.currentEnglish.opacity(dim) : MacaronTheme.lightText
     }
 
     private var fadedChineseColor: Color {
-        theme == .cinema ? CinemaTheme.fadedChinese : MacaronTheme.mutedText.opacity(0.7)
+        theme == .cinema ? CinemaTheme.fadedChinese.opacity(dim) : MacaronTheme.mutedText.opacity(0.7)
     }
 
     private var fadedEnglishColor: Color {
-        theme == .cinema ? CinemaTheme.fadedEnglish : MacaronTheme.mutedText.opacity(0.4)
+        theme == .cinema ? CinemaTheme.fadedEnglish.opacity(dim) : MacaronTheme.mutedText.opacity(0.4)
     }
 
     private var currentGlow: Color {
-        theme == .cinema ? .white.opacity(0.1) : MacaronTheme.accent.opacity(0.2)
+        theme == .cinema ? Color(hex: "E8C87A").opacity(0.15 * dim) : MacaronTheme.accent.opacity(0.2)
     }
 }
 
@@ -213,7 +255,7 @@ struct SubtitleSkeleton: View {
     var body: some View {
         let fillColor = theme == .macaron
             ? MacaronTheme.peach
-            : Color.white
+            : Color(hex: "CA8A04")
 
         VStack(spacing: 10) {
             RoundedRectangle(cornerRadius: 6)
@@ -250,13 +292,13 @@ struct ThemeToggle: View {
         }) {
             Image(systemName: theme == .macaron ? "moon.fill" : "sparkles")
                 .font(.system(size: 16))
-                .foregroundStyle(theme == .macaron ? MacaronTheme.purple : Color.white.opacity(0.5))
+                .foregroundStyle(theme == .macaron ? MacaronTheme.purple : Color(hex: "CA8A04").opacity(0.5))
                 .frame(width: 32, height: 32)
                 .background(
                     Circle()
                         .fill(theme == .macaron
                               ? MacaronTheme.peach.opacity(0.6)
-                              : Color.white.opacity(0.08))
+                              : Color(hex: "CA8A04").opacity(0.08))
                 )
                 .contentTransition(.symbolEffect(.replace))
         }
@@ -301,14 +343,18 @@ struct ControlBar: View {
 
     private var buttonForeground: Color {
         if theme == .cinema {
-            return isListening ? .white.opacity(0.7) : .white
+            return isListening
+                ? Color(hex: "CA8A04").opacity(0.7)
+                : Color(hex: "E8C87A")
         }
         return isListening ? MacaronTheme.accent : .white
     }
 
     private var buttonBackground: Color {
         if theme == .cinema {
-            return isListening ? Color.white.opacity(0.1) : Color.white.opacity(0.15)
+            return isListening
+                ? Color(hex: "CA8A04").opacity(0.1)
+                : Color(hex: "CA8A04").opacity(0.15)
         }
         return isListening ? MacaronTheme.peach : MacaronTheme.accent
     }
@@ -318,5 +364,32 @@ struct ControlBar: View {
             return .clear
         }
         return (isListening ? MacaronTheme.peach : MacaronTheme.accent).opacity(0.4)
+    }
+}
+
+// MARK: - Cinema Brightness Slider
+
+@available(iOS 18.0, macOS 15.0, *)
+struct CinemaDimmerSlider: View {
+    @Binding var brightness: Double
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "moon.fill")
+                .font(.system(size: 12))
+                .foregroundStyle(Color(hex: "CA8A04").opacity(0.4))
+            Slider(value: $brightness, in: 0.15...1.0)
+                .tint(Color(hex: "CA8A04").opacity(0.5))
+                .frame(maxWidth: 140)
+            Image(systemName: "sun.max.fill")
+                .font(.system(size: 12))
+                .foregroundStyle(Color(hex: "CA8A04").opacity(0.6))
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .background(
+            Capsule().fill(Color.white.opacity(0.05))
+        )
+        .accessibilityLabel("字幕亮度")
     }
 }

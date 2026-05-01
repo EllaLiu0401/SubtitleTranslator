@@ -36,7 +36,8 @@ struct iOSContentView: View {
                                 currentChinese: viewModel.chineseText,
                                 currentEnglish: viewModel.englishText,
                                 theme: viewModel.theme,
-                                fontSize: subtitleFontSize(for: geo.size)
+                                fontSize: subtitleFontSize(for: geo.size),
+                                cinemaBrightness: viewModel.cinemaBrightness
                             )
                         }
                     }
@@ -51,9 +52,16 @@ struct iOSContentView: View {
                             Text("点击下方按钮开始实时字幕")
                                 .foregroundStyle(viewModel.theme == .cinema
                                                  ? CinemaTheme.dimText : MacaronTheme.mutedText)
-                                .font(.system(size: 17, design: .rounded))
+                                .font(SubtitleFont.chinese(size: 17))
                         }
                         Spacer()
+                    }
+
+                    Spacer(minLength: 0)
+
+                    if viewModel.theme == .cinema {
+                        CinemaDimmerSlider(brightness: $viewModel.cinemaBrightness)
+                            .padding(.bottom, 8)
                     }
 
                     if !viewModel.isListening {
@@ -90,13 +98,17 @@ struct iOSContentView: View {
                 .font(.system(size: 20))
                 .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.barIcon : MacaronTheme.accent)
             Text("实时字幕")
-                .font(.system(size: 20, weight: .bold, design: .rounded))
-                .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.8) : MacaronTheme.primaryText)
+                .font(SubtitleFont.chinese(size: 20, weight: .bold))
+                .foregroundStyle(viewModel.theme == .cinema
+                                 ? Color(hex: "CA8A04").opacity(0.8)
+                                 : MacaronTheme.primaryText)
             Spacer()
             if viewModel.isListening {
                 WaveformIndicator(
                     isAnimating: true,
-                    color: viewModel.theme == .cinema ? .white.opacity(0.4) : MacaronTheme.accent
+                    color: viewModel.theme == .cinema
+                        ? Color(hex: "CA8A04").opacity(0.4)
+                        : MacaronTheme.accent
                 )
                 Button(action: {
                     viewModel.stopListening()
@@ -104,7 +116,9 @@ struct iOSContentView: View {
                 }) {
                     Image(systemName: "stop.circle.fill")
                         .font(.system(size: 24))
-                        .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.5) : MacaronTheme.accent)
+                        .foregroundStyle(viewModel.theme == .cinema
+                                         ? Color(hex: "CA8A04").opacity(0.5)
+                                         : MacaronTheme.accent)
                 }
                 .buttonStyle(.plain)
             }
@@ -120,21 +134,31 @@ struct iOSContentView: View {
         if let error = viewModel.errorMessage {
             HStack(spacing: 8) {
                 Image(systemName: "exclamationmark.triangle")
-                    .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.5) : MacaronTheme.accent)
+                    .foregroundStyle(viewModel.theme == .cinema
+                                     ? Color(hex: "CA8A04").opacity(0.5)
+                                     : MacaronTheme.accent)
                 Text(error)
-                    .font(.system(size: 14, design: .rounded))
-                    .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.7) : MacaronTheme.primaryText)
+                    .font(SubtitleFont.chinese(size: 14))
+                    .foregroundStyle(viewModel.theme == .cinema
+                                     ? Color(hex: "E8C87A").opacity(0.7)
+                                     : MacaronTheme.primaryText)
             }
             .padding(14)
             .background(RoundedRectangle(cornerRadius: 12)
                 .fill(viewModel.theme == .cinema
-                      ? Color.white.opacity(0.08)
+                      ? Color(hex: "CA8A04").opacity(0.08)
                       : MacaronTheme.peach.opacity(0.5)))
         }
     }
 
     private func subtitleFontSize(for size: CGSize) -> CGFloat {
-        size.width > size.height ? 30 : 24
+        let isLandscape = size.width > size.height
+        let shortSide = min(size.width, size.height)
+        if isLandscape {
+            return max(28, min(44, shortSide * 0.09))
+        } else {
+            return max(22, min(36, shortSide * 0.07))
+        }
     }
 
     private func disableScreenSleep() {

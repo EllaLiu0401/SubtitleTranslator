@@ -44,13 +44,21 @@ struct macOSContentView: View {
                             currentChinese: viewModel.chineseText,
                             currentEnglish: viewModel.englishText,
                             theme: viewModel.theme,
-                            fontSize: 28
+                            fontSize: 28,
+                            cinemaBrightness: viewModel.cinemaBrightness
                         )
                     }
                 } else if viewModel.permissionGranted {
                     Spacer()
                     idlePlaceholder
                     Spacer()
+                }
+
+                Spacer(minLength: 0)
+
+                if viewModel.theme == .cinema {
+                    CinemaDimmerSlider(brightness: $viewModel.cinemaBrightness)
+                        .padding(.bottom, 8)
                 }
 
                 if !viewModel.isListening {
@@ -84,18 +92,24 @@ struct macOSContentView: View {
                 .font(.system(size: 18))
                 .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.barIcon : MacaronTheme.accent)
             Text("实时字幕翻译")
-                .font(.system(size: 18, weight: .bold, design: .rounded))
-                .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.8) : MacaronTheme.primaryText)
+                .font(SubtitleFont.chinese(size: 18, weight: .bold))
+                .foregroundStyle(viewModel.theme == .cinema
+                                 ? Color(hex: "CA8A04").opacity(0.8)
+                                 : MacaronTheme.primaryText)
             Spacer()
             if viewModel.isListening {
                 WaveformIndicator(
                     isAnimating: true,
-                    color: viewModel.theme == .cinema ? .white.opacity(0.4) : MacaronTheme.accent
+                    color: viewModel.theme == .cinema
+                        ? Color(hex: "CA8A04").opacity(0.4)
+                        : MacaronTheme.accent
                 )
                 Button(action: { viewModel.stopListening() }) {
                     Image(systemName: "stop.circle.fill")
                         .font(.system(size: 22))
-                        .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.5) : MacaronTheme.accent)
+                        .foregroundStyle(viewModel.theme == .cinema
+                                         ? Color(hex: "CA8A04").opacity(0.5)
+                                         : MacaronTheme.accent)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("停止听写")
@@ -112,17 +126,21 @@ struct macOSContentView: View {
         if let error = viewModel.errorMessage {
             HStack(spacing: 8) {
                 Image(systemName: "exclamationmark.triangle")
-                    .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.5) : MacaronTheme.accent)
+                    .foregroundStyle(viewModel.theme == .cinema
+                                     ? Color(hex: "CA8A04").opacity(0.5)
+                                     : MacaronTheme.accent)
                 Text(error)
-                    .font(.system(size: 13, design: .rounded))
-                    .foregroundStyle(viewModel.theme == .cinema ? .white.opacity(0.7) : MacaronTheme.primaryText)
+                    .font(SubtitleFont.chinese(size: 13))
+                    .foregroundStyle(viewModel.theme == .cinema
+                                     ? Color(hex: "E8C87A").opacity(0.7)
+                                     : MacaronTheme.primaryText)
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: 12)
                     .fill(viewModel.theme == .cinema
-                          ? Color.white.opacity(0.08)
+                          ? Color(hex: "CA8A04").opacity(0.08)
                           : MacaronTheme.peach.opacity(0.5))
             )
             .transition(.opacity.combined(with: .move(edge: .top)))
@@ -136,7 +154,7 @@ struct macOSContentView: View {
                 .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.dimText : MacaronTheme.softPink)
             Text(viewModel.theme == .cinema ? "电影院模式 · 点击开始" : "点击开始，或使用菜单栏图标控制")
                 .foregroundStyle(viewModel.theme == .cinema ? CinemaTheme.dimText : MacaronTheme.mutedText)
-                .font(.system(size: 15, design: .rounded))
+                .font(SubtitleFont.chinese(size: 15))
         }
     }
 }

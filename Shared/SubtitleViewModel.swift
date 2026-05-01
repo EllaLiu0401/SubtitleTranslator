@@ -15,6 +15,9 @@ final class SubtitleViewModel: ObservableObject {
     @Published var permissionGranted: Bool = false
     @Published var theme: AppTheme = .cinema
 
+    /// 0.0 – 1.0 multiplier applied to cinema-mode text opacity (1.0 = full brightness).
+    @Published var cinemaBrightness: Double = 1.0
+
     /// History of completed subtitle lines (for cinema lyrics mode).
     @Published var subtitleHistory: [SubtitleLine] = []
 

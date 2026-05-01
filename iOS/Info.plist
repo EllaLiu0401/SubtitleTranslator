@@ -18,6 +18,14 @@
     <string>需要麦克风权限来捕获语音并生成实时字幕。</string>
     <key>NSSpeechRecognitionUsageDescription</key>
     <string>需要语音识别权限来将语音转换为文字字幕。</string>
+    <key>UIAppFonts</key>
+    <array>
+        <string>Cormorant-Regular.ttf</string>
+        <string>Cormorant-Medium.ttf</string>
+        <string>Cormorant-Bold.ttf</string>
+        <string>LXGWWenKai-Regular.ttf</string>
+        <string>LXGWWenKai-Medium.ttf</string>
+    </array>
     <key>UISupportsDocumentBrowser</key>
     <false/>
     <key>UISupportedInterfaceOrientations</key>
